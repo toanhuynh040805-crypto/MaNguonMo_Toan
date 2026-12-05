@@ -106,6 +106,10 @@ Toàn bộ giao diện người dùng đã được thiết kế lại theo hư�
 
 **Chạy thử và chụp ảnh giao diện:** \`git pull origin main\`, \`php artisan optimize:clear\`, \`php artisan serve\`, sau đó tải lại bằng Ctrl+F5. Không cần migrate hay seeder để đổi giao diện. Nếu chưa có 17 mẫu bổ sung, dùng \`php artisan db:seed --class=ModernCatalogSeeder\` đúng một lần (Seeder idempotent). Kiểm tra màn hình máy tính và chế độ mobile 390 px trong Chrome DevTools.
 
+## Chatbot tư vấn OpenShop
+
+Đã tích hợp trợ lý mua sắm nổi trên trang cửa hàng: tư vấn sản phẩm theo ngân sách/thương hiệu, lọc tồn kho, so sánh, tra cứu đơn của chính khách hàng. **Mặc định chạy bằng dữ liệu MySQL, không cần API key hoặc migration.** Có thể bật Gemini để xếp hạng sản phẩm nếu tự cung cấp khóa; khi API không hoạt động, bot chuyển về chế độ nội bộ. Bản upload InfinityFree được tự đóng gói tại **GitHub Actions → Package OpenShop for InfinityFree**, xem `docs/CHATBOT.md` và `docs/HOSTING_INFINITYFREE.md`.
+
 ## Chức năng
 
 - **Khách:** đăng ký, đăng nhập, đăng xuất; xem/tìm/lọc/sắp xếp sản phẩm, phân trang.
