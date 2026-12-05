@@ -1,0 +1,36 @@
+name: Package OpenShop for InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up compatible PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, fileinfo, gd, zip
+          coverage: none
+      - name: Install production libraries
+        run: |
+          composer config optimize-autoloader false
+          composer install --no-dev --prefer-dist --no-interaction --no-progress
+          composer dump-autoload --no-dev
+      - name: Package without secrets or Git metadata
+        run: python3 scripts/build_hosting_archives.py
+      - name: Upload browser-ready deployment parts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenShop-InfinityFree-Upload
+          path: dist-hosting/*
+          if-no-files-found: error
+          retention-days: 14

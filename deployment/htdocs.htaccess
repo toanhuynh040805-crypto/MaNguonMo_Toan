@@ -1,0 +1,15 @@
+# OpenShop on InfinityFree: Laravel root is htdocs; public/ is the only web entry.
+# Place this file at htdocs/.htaccess. Keep Laravel's public/.htaccess as well.
+RewriteEngine On
+
+# Serve only image formats uploaded by the admin via the public storage disk.
+# Do not create a public link to any other location inside storage.
+RewriteRule ^storage/(.+\.(?:jpe?g|png|gif|webp))$ storage/app/public/$1 [END,NC]
+
+# Deny direct access to secrets, repository metadata and application internals.
+RewriteRule ^(?:\.env(?:\..*)?|\.git(?:/|$)|\.github(?:/|$)|artisan(?:$|/)|composer\.(?:json|lock)$|phpunit\.xml$) - [F,L,NC]
+RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|vendor|tests|docker)(?:/|$) - [F,L,NC]
+
+# Keep requests already targeting public/ from being rewritten endlessly.
+RewriteRule ^public/ - [L]
+RewriteRule ^(.*)$ public/$1 [L]
