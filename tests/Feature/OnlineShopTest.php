@@ -730,12 +730,12 @@ class OnlineShopTest extends TestCase
         $this->assertSame(2, $phone->fresh()->stock);
     }
 
-    public function test_storefront_has_modern_category_navigation_and_demo_price_disclaimer(): void
+    public function test_storefront_has_modern_category_navigation_without_demo_labels(): void
     {
         $this->artisan('db:seed', ['--class' => \Database\Seeders\ModernCatalogSeeder::class])->assertExitCode(0);
         $this->get(route('home'))->assertOk()
             ->assertSee('Điện thoại')->assertSee('Máy tính bảng')
-            ->assertSee('Giá demo')->assertSee('category-tile')
+            ->assertDontSee('Giá demo')->assertDontSee('Website demo đồ án công nghệ')->assertSee('category-tile')
             ->assertSee('iPhone 16 Pro 128GB');
         $category = Category::where('slug', 'laptop')->firstOrFail();
         $this->get(route('home', ['category' => $category->id]))
