@@ -20,7 +20,6 @@
                 @endif
             </div>
             <div class="detail-price">{{ number_format($product->price, 0, ',', '.') }}₫</div>
-            <p class="small text-muted mb-3">Giá minh họa phục vụ đồ án, không phải báo giá hiện hành.</p>
             <p class="lh-lg text-muted">{{ $product->description ?: 'Khám phá thiết bị công nghệ phù hợp với nhu cầu học tập, làm việc và giải trí.' }}</p>
             <div class="mt-3 mb-3"><span class="product-stock {{ $product->stock > 0 ? '' : 'out' }}"><x-ui-icon :name="$product->stock > 0 ? 'check-circle' : 'info'" :size="17"/> {{ $product->stock > 0 ? 'Kho mẫu: '.$product->stock.' sản phẩm' : 'Đang tạm hết hàng' }}</span></div>
             @auth
@@ -39,7 +38,7 @@
             <div class="section-divider"></div>
             <h2 class="h6 fw-bold mb-3">Thông tin mua hàng</h2>
             <div class="detail-highlights">
-                <p><x-ui-icon name="credit-card" :size="19"/> Thanh toán COD khi nhận hàng trong bản demo</p>
+                <p><x-ui-icon name="credit-card" :size="19"/> Thanh toán khi nhận hàng (COD)</p>
                 <p><x-ui-icon name="receipt" :size="19"/> Xem mã và tình trạng đơn trong tài khoản</p>
                 <p><x-ui-icon name="mail" :size="19"/> Email thông báo khi đơn hàng cập nhật trạng thái</p>
             </div>

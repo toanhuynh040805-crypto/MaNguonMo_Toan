@@ -62,6 +62,6 @@
                      aria-hidden="true"><path d="m5 12 14-8-4 16-3-7-7-1Z"/><path d="m12 13 7-9"/></svg>
             </button>
         </form>
-        <p class="os-chat-note">Giá và tồn kho là dữ liệu demo. Khi bật Gemini, nội dung hỏi về sản phẩm có thể được gửi đến Google. Không nhập mật khẩu hoặc thông tin riêng tư.</p>
+        <p class="os-chat-note">Giá và tồn kho lấy từ danh mục cửa hàng. Khi bật Gemini, nội dung hỏi về sản phẩm có thể được gửi đến Google. Không nhập mật khẩu hoặc thông tin riêng tư.</p>
     </section>
 </div>

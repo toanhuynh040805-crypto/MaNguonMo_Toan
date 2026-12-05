@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="OpenShop - không gian mua sắm công nghệ demo: điện thoại, laptop, máy tính bảng, phụ kiện và quản lý đơn hàng.">
+    <meta name="description" content="OpenShop - khám phá điện thoại, laptop, máy tính bảng và phụ kiện công nghệ.">
     <title>@yield('title', 'Cửa hàng công nghệ') | OpenShop</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/openshop.css') }}" rel="stylesheet">
@@ -17,8 +17,8 @@
 <body>
 <div class="utility-strip">
     <div class="container utility-inner">
-        <span><x-ui-icon name="shield-check" :size="14"/> Website demo đồ án công nghệ</span>
-        <span class="d-none d-sm-inline">Giá sản phẩm và tồn kho chỉ mang tính minh họa</span>
+        <span><x-ui-icon name="shield-check" :size="14"/> OpenShop · Cửa hàng công nghệ</span>
+        <span class="d-none d-sm-inline">Khám phá sản phẩm · Thanh toán COD</span>
     </div>
 </div>
 <header class="site-header sticky-top">
@@ -101,8 +101,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a class="brand" href="{{ route('home') }}"><span class="brand-mark"><x-ui-icon name="package" :size="20"/></span><span class="brand-word">Open<span>Shop</span><i>.</i></span></a>
-                <p>Một không gian trải nghiệm mua sắm thiết bị công nghệ, được xây dựng bằng Laravel và MySQL cho mục đích học tập.</p>
-                <span class="demo-notice"><x-ui-icon name="info" :size="16"/> Giá và tồn kho là dữ liệu demo</span>
+                <p>Khám phá thiết bị công nghệ phù hợp với nhu cầu làm việc, học tập và giải trí. Tìm kiếm sản phẩm, theo dõi đơn hàng và quản lý tài khoản ngay tại OpenShop.</p>
             </div>
             <div class="footer-links">
                 <h3>Khám phá</h3>
@@ -128,12 +127,12 @@
             </div>
             <div class="footer-assurance">
                 <h3>Trải nghiệm OpenShop</h3>
-                <p><x-ui-icon name="credit-card" :size="18"/> Đặt hàng COD trong bản demo</p>
+                <p><x-ui-icon name="credit-card" :size="18"/> Thanh toán khi nhận hàng (COD)</p>
                 <p><x-ui-icon name="mail" :size="18"/> Thông báo trạng thái qua email</p>
                 <p><x-ui-icon name="receipt" :size="18"/> Theo dõi và xem lại đơn hàng</p>
             </div>
         </div>
-        <div class="footer-bottom"><span>© {{ date('Y') }} OpenShop · Dự án môn Mã nguồn mở</span><span>Giao diện thiết kế riêng · Không liên kết với các chuỗi bán lẻ khác</span></div>
+        <div class="footer-bottom"><span>© {{ date('Y') }} OpenShop</span><span>Thiết bị công nghệ · Mua sắm trực tuyến</span></div>
     </div>
 </footer>
 @unless(request()->routeIs('admin.*'))

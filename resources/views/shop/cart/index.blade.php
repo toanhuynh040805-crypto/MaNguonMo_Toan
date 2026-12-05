@@ -22,7 +22,7 @@
                             <div class="cart-line-main">
                                 <a href="{{ route('products.show', $item['product']->slug) }}" class="cart-line-name">{{ $item['product']->name }}</a>
                                 <div class="cart-line-price">{{ number_format($item['product']->price, 0, ',', '.') }}₫</div>
-                                <div class="price-note">Giá demo / sản phẩm</div>
+                                <div class="price-note">Đơn giá sản phẩm</div>
                                 @if(!$item['product']->is_active || $item['product']->stock < $item['quantity'])
                                     <div class="text-danger small mt-2">Sản phẩm không còn đủ số lượng (kho mẫu: {{ $item['product']->stock }}).</div>
                                 @endif
@@ -50,7 +50,7 @@
                     @if($coupon)
                         <div class="summary-row text-success"><span>Mã <strong class="font-monospace">{{ $coupon->code }}</strong></span><strong>−{{ number_format($discount, 0, ',', '.') }}₫</strong></div>
                     @endif
-                    <div class="summary-row"><span>Vận chuyển</span><span>Chưa tính trong demo</span></div>
+                    <div class="summary-row"><span>Vận chuyển</span><span>Chưa bao gồm</span></div>
                     <div class="coupon-box">
                         @if($couponError)<div class="small text-danger mb-2">{{ $couponError }}</div>@endif
                         @if($coupon)
@@ -68,7 +68,7 @@
                         @endif
                     </div>
                     <div class="summary-row summary-total"><span>Tổng cộng</span><strong>{{ number_format($total, 0, ',', '.') }}₫</strong></div>
-                    <p class="text-muted small mb-3">Thanh toán khi nhận hàng (COD). Giá và tồn kho chỉ phục vụ đồ án.</p>
+                    <p class="text-muted small mb-3">Thanh toán khi nhận hàng (COD). Kiểm tra số lượng và thông tin đơn hàng trước khi tiếp tục.</p>
                     @if($canCheckout)
                         <a class="btn btn-primary btn-lg w-100 d-inline-flex align-items-center justify-content-center gap-2" href="{{ route('checkout.create') }}">Tiến hành đặt hàng <x-ui-icon name="arrow-right" :size="19"/></a>
                     @else

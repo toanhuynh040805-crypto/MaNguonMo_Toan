@@ -61,10 +61,10 @@
         Địa chỉ: {{ $order->address }}<br>
         Thanh toán: COD (khi nhận hàng)
       </p>
-      <p style="font-size:13px;color:#6e748d;margin-top:22px">Đây là thông báo tự động từ website OpenShop phục vụ đồ án. Đơn giá và tồn kho trong hệ thống là dữ liệu demo. Vui lòng không chuyển khoản dựa trên email này.</p>
+      <p style="font-size:13px;color:#6e748d;margin-top:22px">Đây là thông báo tự động từ OpenShop về đơn đặt thử nghiệm. Vui lòng không chuyển khoản dựa trên email này.</p>
     </div>
     <div style="background:#f6f7fc;padding:18px 30px;font-size:12px;color:#707995">
-      OpenShop · Website bán hàng demo · Email này được gửi đến địa chỉ tài khoản đã đặt hàng.
+      OpenShop · Email này được gửi đến địa chỉ tài khoản đã đặt hàng.
     </div>
   </div>
 </body>

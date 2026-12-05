@@ -34,7 +34,7 @@
     <div class="actions"><button onclick="window.print()">In / Lưu PDF</button></div>
     <main>
         <header class="row">
-            <div><div class="brand">OpenShop.</div><p class="muted">Website cửa hàng công nghệ · Bản demo học phần</p></div>
+            <div><div class="brand">OpenShop.</div><p class="muted">Cửa hàng công nghệ</p></div>
             <div class="right"><h1>PHIẾU ĐƠN HÀNG</h1><p class="muted">Mã: {{ $order->code }}<br>Ngày đặt: {{ $order->created_at->format('d/m/Y H:i') }}</p></div>
         </header>
         <div class="notice">Phiếu xác nhận thông tin đơn hàng, <strong>không phải hóa đơn thuế hoặc chứng từ đã thanh toán</strong>. Phương thức: COD (thanh toán khi nhận).</div>
@@ -57,7 +57,7 @@
                 @endif
                 <tr><td colspan="3" class="right"><strong>Tổng giá trị đơn hàng</strong></td><td class="right total">{{ number_format($order->total_amount, 0, ',', '.') }}₫</td></tr></tfoot>
         </table>
-        <p class="muted" style="margin-top:38px">OpenShop · Tài liệu in phục vụ việc đối chiếu đơn hàng trong hệ thống demo.</p>
+        <p class="muted" style="margin-top:38px">OpenShop · Phiếu đối chiếu đơn hàng thử nghiệm, không phải hóa đơn thuế.</p>
     </main>
 </body>
 </html>

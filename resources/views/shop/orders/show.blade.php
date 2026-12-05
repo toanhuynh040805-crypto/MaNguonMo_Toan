@@ -22,7 +22,7 @@
                 <div class="summary-row text-success"><span>Mã {{ $order->coupon_code }}</span><strong>−{{ number_format($order->discount_amount, 0, ',', '.') }}₫</strong></div>
             @endif
             <div class="summary-row summary-total"><span>Tổng cộng</span><strong>{{ number_format($order->total_amount, 0, ',', '.') }}₫</strong></div>
-            <p class="price-note mb-0">Giá demo · Thanh toán khi nhận hàng (COD)</p>
+            <p class="price-note mb-0">Thanh toán khi nhận hàng (COD)</p>
         </section>
         <aside class="panel p-4 order-meta" aria-labelledby="shipping-info-title">
             <h2 id="shipping-info-title" class="h5 fw-bold mb-3">Thông tin giao hàng</h2>

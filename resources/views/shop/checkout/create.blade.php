@@ -16,7 +16,7 @@
                 </div>
                 <div class="section-divider"></div>
                 <h2 class="h5 fw-bold mb-3"><span class="checkout-step"><x-ui-icon name="credit-card" :size="18"/></span> Phương thức thanh toán</h2>
-                <div class="payment-note"><x-ui-icon name="check-circle" :size="22"/><div><strong>Thanh toán khi nhận hàng (COD)</strong><div class="small text-muted mt-1">Website demo không nhận thanh toán trực tuyến.</div></div></div>
+                <div class="payment-note"><x-ui-icon name="check-circle" :size="22"/><div><strong>Thanh toán khi nhận hàng (COD)</strong><div class="small text-muted mt-1">Đơn đặt thử nghiệm không phát sinh giao dịch thực tế. Không hỗ trợ thanh toán trực tuyến.</div></div></div>
                 <div class="payment-note mt-3"><x-ui-icon name="mail" :size="22"/><div><strong>Thông báo qua email</strong><div class="small text-muted mt-1">Thông tin xác nhận và cập nhật đơn hàng sẽ gửi tới <strong>{{ auth()->user()->email }}</strong>. <a href="{{ route('profile.edit') }}">Đổi email tài khoản</a> nếu cần.</div></div></div>
             </section>
         </div>

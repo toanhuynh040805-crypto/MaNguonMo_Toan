@@ -28,5 +28,5 @@ Số điện thoại: {{ $order->phone }}
 Địa chỉ: {{ $order->address }}
 Thanh toán: COD - khi nhận hàng.
 
-OpenShop - Website demo môn Lập trình mã nguồn mở.
+OpenShop - Thông báo đơn đặt thử nghiệm. Vui lòng không chuyển khoản dựa trên email này.
 Đây là thông báo tự động. Vui lòng không chuyển tiền theo email này.

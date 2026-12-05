@@ -158,7 +158,7 @@ class ShoppingAssistant
             );
         }
         if (preg_match('/\b(thanh toan|cod|chuyen khoan|tra gop|phi ship|van chuyen)\b/', $q)) {
-            return $this->result('Bản demo OpenShop nhận đặt hàng COD (thanh toán khi nhận). Chưa hỗ trợ trả góp hoặc thanh toán trực tuyến; phí vận chuyển chưa được tính tự động.');
+            return $this->result('OpenShop hỗ trợ quy trình đặt hàng COD (thanh toán khi nhận). Đơn thử nghiệm không phát sinh giao dịch thực tế. Chưa hỗ trợ trả góp hoặc thanh toán trực tuyến; phí vận chuyển chưa được tính tự động.');
         }
         if (preg_match('/\b(bao hanh|doi tra|hoan tien|doi hang)\b/', $q)) {
             return $this->result('Chưa có chính sách bảo hành, đổi trả hoặc hoàn tiền chính thức được xác nhận trên hệ thống. Với đơn đang chờ xác nhận, bạn có thể hủy tại mục Đơn hàng của tôi.');
@@ -261,7 +261,7 @@ class ShoppingAssistant
             $reply .= ' Mức giá '.($minimum ? 'từ ' : 'tối đa ')
                 .number_format($price, 0, ',', '.').' ₫.';
         }
-        $reply .= ' Giá và tồn kho là dữ liệu demo, có thể thay đổi.';
+        $reply .= ' Giá và tồn kho theo danh mục hiện tại, có thể thay đổi.';
         return $this->result($reply, array_values($products), [], $mode);
     }
 

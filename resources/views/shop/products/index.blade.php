@@ -26,7 +26,7 @@
     </section>
     <div class="shop-benefits" aria-label="Tiện ích cửa hàng">
         <div class="benefit-item"><x-ui-icon name="grid"/><span><strong>Danh mục rõ ràng</strong>Dễ tìm thiết bị đang cần</span></div>
-        <div class="benefit-item"><x-ui-icon name="credit-card"/><span><strong>Đặt hàng COD</strong>Thanh toán khi nhận hàng (demo)</span></div>
+        <div class="benefit-item"><x-ui-icon name="credit-card"/><span><strong>Đặt hàng COD</strong>Thanh toán khi nhận hàng</span></div>
         <div class="benefit-item"><x-ui-icon name="mail"/><span><strong>Cập nhật qua email</strong>Theo dõi tiến trình đơn hàng</span></div>
     </div>
     @endif
@@ -66,7 +66,7 @@
                 <div class="eyebrow">GỢI Ý TỪ OPENSHOP</div>
                 <h2 id="products-heading" class="section-title">{{ request('q') ? 'Kết quả tìm kiếm' : (request('category') ? 'Sản phẩm theo danh mục' : 'Sản phẩm dành cho bạn') }}</h2>
             </div>
-            <span class="catalog-results">{{ $products->total() }} sản phẩm · Giá minh họa</span>
+            <span class="catalog-results">{{ $products->total() }} sản phẩm</span>
         </div>
         <form method="GET" action="{{ route('home') }}#danh-sach" class="catalog-toolbar has-price">
             <div class="catalog-keyword">
@@ -122,7 +122,7 @@
         @if($products->hasPages())
             <div class="mt-4">{{ $products->links() }}</div>
         @endif
-        <p class="catalog-disclaimer"><x-ui-icon name="info" :size="17"/> Các sản phẩm, giá bán và tồn kho phục vụ demo môn học. Ảnh chụp thực tế có thể khác biến thể màu hoặc dung lượng; xem <a href="{{ route('photos.credits') }}">nguồn ảnh</a>.</p>
+        <p class="catalog-disclaimer"><x-ui-icon name="info" :size="17"/> Hình ảnh có thể khác biến thể màu hoặc dung lượng; xem <a href="{{ route('photos.credits') }}">nguồn ảnh</a>.</p>
     </section>
 </div>
 @endsection

@@ -19,7 +19,7 @@
                     <x-order-badge :status="$order->status"/>
                 </div>
                 <div class="order-card-bottom">
-                    <div><div class="text-muted small mb-1">Giá trị đơn hàng (demo)</div><div class="order-card-amount">{{ number_format($order->total_amount, 0, ',', '.') }}₫</div></div>
+                    <div><div class="text-muted small mb-1">Giá trị đơn hàng</div><div class="order-card-amount">{{ number_format($order->total_amount, 0, ',', '.') }}₫</div></div>
                     <a href="{{ route('orders.show', $order) }}" class="btn btn-outline-primary btn-sm">Xem chi tiết <x-ui-icon name="arrow-right" :size="16"/></a>
                 </div>
             </article>
