@@ -15,6 +15,11 @@ jobs:
           php-version: '8.3'
           extensions: mbstring, pdo_sqlite, sqlite3, gd, fileinfo
           coverage: none
+      - name: Reject unresolved merge markers
+        run: python3 scripts/check_merge_markers.py
+      - name: Check PHP syntax
+        run: |
+          find app bootstrap config database public routes -type f -name '*.php' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.txt || { cat /tmp/php-lint.txt; exit 1; }
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
       - name: Prepare environment

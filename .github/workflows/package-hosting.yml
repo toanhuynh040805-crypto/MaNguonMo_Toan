@@ -20,6 +20,8 @@ jobs:
           php-version: '8.3'
           extensions: mbstring, pdo_mysql, fileinfo, gd, zip
           coverage: none
+      - name: Reject unresolved merge markers before packaging
+        run: python3 scripts/check_merge_markers.py
       - name: Install production libraries
         run: |
           composer config optimize-autoloader false
