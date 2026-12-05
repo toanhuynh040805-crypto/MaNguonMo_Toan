@@ -99,7 +99,7 @@ class ShoppingAssistant
         $order = $orders->latest('id')->first();
         if (!$order) {
             return $this->result(
-                'Không tìm thấy đơn hàng tương ứng trong tài khoản của bạn.',
+                'Không tìm thấy đơn hàng trong tài khoản của bạn.',
                 [], [['label' => 'Đơn hàng của tôi', 'url' => route('orders.index')]]
             );
         }
