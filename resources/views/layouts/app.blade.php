@@ -11,7 +11,7 @@
     <link href="{{ asset('css/openshop.css') }}" rel="stylesheet">
     <link href="{{ asset('css/storefront-refresh.css') }}?v=1" rel="stylesheet">
 @unless(request()->routeIs('admin.*'))
-    <link href="{{ asset('css/chatbot.css') }}?v=1" rel="stylesheet">
+    <link href="{{ asset('css/chatbot.css') }}?v=2" rel="stylesheet">
 @endunless
 </head>
 <body>
@@ -155,7 +155,7 @@
 <script src="{{ asset('js/shop.js') }}" defer></script>
 @unless(request()->routeIs('admin.*'))
     @include('shop.partials.chatbot')
-    <script src="{{ asset('js/chatbot.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/chatbot.js') }}?v=2" defer></script>
 @endunless
 @stack('scripts')
 </body>

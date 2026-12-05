@@ -21,6 +21,8 @@ jobs:
         run: |
           cp .env.example .env
           php artisan key:generate
+      - name: Check chatbot script syntax
+        run: node --check public/js/chatbot.js
       - name: Run feature tests
         env:
           APP_ENV: testing
