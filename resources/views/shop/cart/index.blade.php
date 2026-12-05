@@ -24,7 +24,7 @@
                                 <div class="cart-line-price">{{ number_format($item['product']->price, 0, ',', '.') }}₫</div>
                                 <div class="price-note">Đơn giá sản phẩm</div>
                                 @if(!$item['product']->is_active || $item['product']->stock < $item['quantity'])
-                                    <div class="text-danger small mt-2">Sản phẩm không còn đủ số lượng (kho mẫu: {{ $item['product']->stock }}).</div>
+                                    <div class="text-danger small mt-2">Sản phẩm không còn đủ số lượng (hiện có: {{ $item['product']->stock }}).</div>
                                 @endif
                             </div>
                             <div class="cart-actions">

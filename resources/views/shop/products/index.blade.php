@@ -19,7 +19,7 @@
                 <img src="{{ asset('images/real-products/iphone-16-pro-128gb.webp') }}" alt="Ảnh chụp tham khảo iPhone 16 Pro" loading="lazy">
             </a>
             <a class="promo-tile laptop" href="{{ route('home', ['q' => 'MacBook']) }}#danh-sach">
-                <span class="promo-copy"><span class="promo-kicker">Gợi ý danh mục</span><strong>Laptop cho<br>mọi nhu cầu</strong><span class="promo-link">Xem mẫu <x-ui-icon name="arrow-right" :size="15"/></span></span>
+                <span class="promo-copy"><span class="promo-kicker">Gợi ý danh mục</span><strong>Laptop cho<br>mọi nhu cầu</strong><span class="promo-link">Xem sản phẩm <x-ui-icon name="arrow-right" :size="15"/></span></span>
                 <img src="{{ asset('images/real-products/macbook-air-13-m4-16gb-256gb.webp') }}" alt="Ảnh chụp tham khảo MacBook Air" loading="lazy">
             </a>
         </div>
@@ -122,7 +122,7 @@
         @if($products->hasPages())
             <div class="mt-4">{{ $products->links() }}</div>
         @endif
-        <p class="catalog-disclaimer"><x-ui-icon name="info" :size="17"/> Hình ảnh có thể khác biến thể màu hoặc dung lượng; xem <a href="{{ route('photos.credits') }}">nguồn ảnh</a>.</p>
+        
     </section>
 </div>
 @endsection

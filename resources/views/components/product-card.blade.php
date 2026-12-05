@@ -15,8 +15,8 @@
         <div class="card-bottom">
             <div>
                 <div class="product-price">{{ number_format($product->price, 0, ',', '.') }}₫</div>
-                <div class="price-note">Giá demo</div>
-                <div class="product-stock {{ $product->stock <= 0 ? 'out' : '' }}">{{ $product->stock > 0 ? 'Kho mẫu: '.$product->stock : 'Tạm hết hàng' }}</div>
+                
+                <div class="product-stock {{ $product->stock <= 0 ? 'out' : '' }}">{{ $product->stock > 0 ? 'Còn '.$product->stock.' sản phẩm' : 'Tạm hết hàng' }}</div>
             </div>
             @auth
                 @if(!auth()->user()->isAdmin() && $product->stock > 0)

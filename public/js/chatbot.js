@@ -108,7 +108,7 @@
 
             const stock = document.createElement('small');
             stock.textContent = Number(item.stock) > 0
-                ? 'Còn ' + Number(item.stock) + ' sản phẩm trong kho mẫu'
+                ? 'Còn ' + Number(item.stock) + ' sản phẩm'
                 : 'Tạm hết hàng';
             content.append(stock);
         } else {

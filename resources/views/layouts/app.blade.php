@@ -15,12 +15,6 @@
 @endunless
 </head>
 <body>
-<div class="utility-strip">
-    <div class="container utility-inner">
-        <span><x-ui-icon name="shield-check" :size="14"/> OpenShop · Cửa hàng công nghệ</span>
-        <span class="d-none d-sm-inline">Khám phá sản phẩm · Thanh toán COD</span>
-    </div>
-</div>
 <header class="site-header sticky-top">
     <div class="container">
         <div class="header-primary">
