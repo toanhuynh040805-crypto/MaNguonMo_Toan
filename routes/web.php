@@ -12,6 +12,9 @@ use App\Http\Controllers\Shop\OrderController;
 use App\Http\Controllers\Shop\ProductController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/tro-ly-ai', \App\Http\Controllers\Shop\ChatbotController::class)->middleware('throttle:12,1')->name('chatbot.ask');
+Route::delete('/tro-ly-ai', [\App\Http\Controllers\Shop\ChatbotController::class, 'reset'])->middleware('throttle:12,1')->name('chatbot.reset');
+
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::view('/nguon-anh', 'shop.photo-credits')->name('photos.credits');
 Route::get('/san-pham/{product:slug}', [ProductController::class, 'show'])->name('products.show');
@@ -44,6 +47,7 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::view('chatbot', 'admin.chatbot')->name('chatbot.index');
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('categories', AdminCategoryController::class)->except('show');
     Route::resource('products', AdminProductController::class)->except('show');

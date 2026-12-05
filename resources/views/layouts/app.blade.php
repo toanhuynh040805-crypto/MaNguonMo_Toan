@@ -10,6 +10,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/openshop.css') }}" rel="stylesheet">
     <link href="{{ asset('css/storefront-refresh.css') }}?v=1" rel="stylesheet">
+@unless(request()->routeIs('admin.*'))
+    <link href="{{ asset('css/chatbot.css') }}?v=1" rel="stylesheet">
+@endunless
 </head>
 <body>
 <div class="utility-strip">
@@ -150,6 +153,10 @@
 @endunless
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/shop.js') }}" defer></script>
+@unless(request()->routeIs('admin.*'))
+    @include('shop.partials.chatbot')
+    <script src="{{ asset('js/chatbot.js') }}?v=1" defer></script>
+@endunless
 @stack('scripts')
 </body>
 </html>
