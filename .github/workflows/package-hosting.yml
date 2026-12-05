@@ -22,6 +22,8 @@ jobs:
           coverage: none
       - name: Reject unresolved merge markers before packaging
         run: python3 scripts/check_merge_markers.py
+      - name: Reject course/demo labels in deployment
+        run: python3 scripts/check_storefront_copy.py
       - name: Install production libraries
         run: |
           composer config optimize-autoloader false
