@@ -57,7 +57,7 @@
                 @endif
                 <tr><td colspan="3" class="right"><strong>Tổng giá trị đơn hàng</strong></td><td class="right total">{{ number_format($order->total_amount, 0, ',', '.') }}₫</td></tr></tfoot>
         </table>
-        <p class="muted" style="margin-top:38px">OpenShop · Phiếu đối chiếu đơn hàng thử nghiệm, không phải hóa đơn thuế.</p>
+        <p class="muted" style="margin-top:38px">OpenShop · Phiếu xác nhận thông tin đơn hàng, không thay thế hóa đơn thuế.</p>
     </main>
 </body>
 </html>

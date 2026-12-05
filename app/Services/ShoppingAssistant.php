@@ -158,7 +158,7 @@ class ShoppingAssistant
             );
         }
         if (preg_match('/\b(thanh toan|cod|chuyen khoan|tra gop|phi ship|van chuyen)\b/', $q)) {
-            return $this->result('OpenShop hỗ trợ quy trình đặt hàng COD (thanh toán khi nhận). Đơn thử nghiệm không phát sinh giao dịch thực tế. Chưa hỗ trợ trả góp hoặc thanh toán trực tuyến; phí vận chuyển chưa được tính tự động.');
+            return $this->result('OpenShop hỗ trợ đặt hàng COD (thanh toán khi nhận). Chưa hỗ trợ trả góp hoặc thanh toán trực tuyến; phí vận chuyển chưa được tính tự động.');
         }
         if (preg_match('/\b(bao hanh|doi tra|hoan tien|doi hang)\b/', $q)) {
             return $this->result('Chưa có chính sách bảo hành, đổi trả hoặc hoàn tiền chính thức được xác nhận trên hệ thống. Với đơn đang chờ xác nhận, bạn có thể hủy tại mục Đơn hàng của tôi.');
@@ -235,7 +235,7 @@ class ShoppingAssistant
         }
         if ($ranked->isEmpty()) {
             return $this->result(
-                'Không tìm thấy sản phẩm phù hợp trong kho mẫu. Bạn có thể đổi thương hiệu, ngân sách hoặc bỏ bớt điều kiện.',
+                'Không tìm thấy sản phẩm phù hợp trong danh mục hiện tại. Bạn có thể đổi thương hiệu, ngân sách hoặc bỏ bớt điều kiện.',
                 [], [['label' => 'Xem tất cả sản phẩm', 'url' => route('home')]]
             );
         }
@@ -255,7 +255,7 @@ class ShoppingAssistant
         $products = $selected->take($compare ? 2 : 4)->map(fn (Product $product) => $this->displayProduct($product))->all();
         $mode = $ids ? 'ai' : 'local';
         $reply = $compare
-            ? 'Đây là các sản phẩm có thể đặt cạnh nhau để so sánh theo giá và số lượng còn trong kho mẫu. Hãy xem trang chi tiết để kiểm tra thông số.'
+            ? 'Đây là các sản phẩm có thể đặt cạnh nhau để so sánh theo giá và số lượng còn trong kho. Hãy xem trang chi tiết để kiểm tra thông số.'
             : 'Mình tìm được các sản phẩm sau trong danh mục OpenShop.';
         if ($price !== null) {
             $reply .= ' Mức giá '.($minimum ? 'từ ' : 'tối đa ')
