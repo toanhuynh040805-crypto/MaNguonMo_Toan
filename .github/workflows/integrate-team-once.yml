@@ -1,0 +1,148 @@
+name: Integrate full team store with finished chatbot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/integrate-team-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out chatbot repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Get team's latest complete OpenShop code
+        run: git clone --depth 1 --branch main https://github.com/toanhuynh040805-crypto/MaNguonMo.git /tmp/openshop-team
+
+      - name: Add team's modules while retaining chatbot and deployment tooling
+        run: |
+          set -euo pipefail
+          rsync -a /tmp/openshop-team/ ./ \
+            --exclude='.git/' \
+            --exclude='.github/workflows/' \
+            --exclude='config/services.php'
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def insert(path, marker, addition, after=True):
+              file = Path(path)
+              data = file.read_text(encoding='utf-8')
+              if marker not in data:
+                  raise RuntimeError(f"Missing integration anchor: {path} {marker[:55]}")
+              if addition in data:
+                  return
+              data = data.replace(marker, marker + addition if after else addition + marker, 1)
+              file.write_text(data, encoding='utf-8')
+
+          insert(
+              'routes/web.php',
+              "use Illuminate\\Support\\Facades\\Route;\n",
+              "\nRoute::post('/tro-ly-ai', \\App\\Http\\Controllers\\Shop\\ChatbotController::class)->middleware('throttle:12,1')->name('chatbot.ask');\n"
+              "Route::delete('/tro-ly-ai', [\\App\\Http\\Controllers\\Shop\\ChatbotController::class, 'reset'])->middleware('throttle:12,1')->name('chatbot.reset');\n",
+          )
+          insert(
+              'routes/web.php',
+              "Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {\n",
+              "    Route::view('chatbot', 'admin.chatbot')->name('chatbot.index');\n",
+          )
+          insert(
+              'resources/views/layouts/app.blade.php',
+              '<link href="{{ asset(\'css/storefront-refresh.css\') }}?v=3" rel="stylesheet">\n',
+              "@unless(request()->routeIs('admin.*'))\n"
+              '    <link href="{{ asset(\'css/chatbot.css\') }}?v=3" rel="stylesheet">\n'
+              "@endunless\n",
+          )
+          insert(
+              'resources/views/layouts/app.blade.php',
+              "@stack('scripts')\n",
+              "@unless(request()->routeIs('admin.*'))\n"
+              "    @include('shop.partials.chatbot')\n"
+              '    <script src="{{ asset(\'js/chatbot.js\') }}?v=3" defer></script>\n'
+              "@endunless\n",
+              after=False,
+          )
+          insert(
+              'resources/views/layouts/admin.blade.php',
+              '<div class="sidebar-divider"></div>\n',
+              "                <a class=\"admin-link {{ request()->routeIs('admin.chatbot.*') ? 'active' : '' }}\" href=\"{{ route('admin.chatbot.index') }}\"><x-ui-icon name=\"info\" :size=\"18\"/> Trợ lý mua sắm</a>\n",
+              after=False,
+          )
+          environment = Path('.env.example')
+          raw = environment.read_text(encoding='utf-8')
+          if 'GEMINI_API_KEY=' not in raw:
+              environment.write_text(raw.rstrip() + '\n\n# Optional Gemini product ranking. No key = local OpenShop assistant.\nGEMINI_API_KEY=\nGEMINI_MODEL=gemini-3.8-flash\n', encoding='utf-8')
+          readme = Path('README.md')
+          readme.write_text(
+              readme.read_text(encoding='utf-8').rstrip()
+              + "\n\n## Trợ lý mua sắm OpenShop\n\n"
+              + "Đã tích hợp chatbot với dữ liệu MySQL, gợi ý giá/tồn kho, so sánh, tra cứu đơn riêng tư. "
+              + "Không cần API key để sử dụng chế độ nội bộ; Gemini là tùy chọn. "
+              + "Đóng gói InfinityFree tự động ở GitHub Actions. "
+              + "Xem docs/CHATBOT.md và docs/HOSTING_INFINITYFREE.md.\n",
+              encoding='utf-8'
+          )
+          PY
+          test -f app/Models/Review.php
+          test -f app/Models/Coupon.php
+          test -f app/Services/ShoppingAssistant.php
+          test -f public/js/chatbot.js
+          test -f database/migrations/2026_11_19_000009_create_reviews_table.php
+          test -f composer.lock
+          node --check public/js/chatbot.js
+
+      - name: Set up PHP and test dependencies
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, pdo_mysql, fileinfo, gd, zip
+          coverage: none
+
+      - name: Install libraries and run ALL combined feature tests
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+          SESSION_DRIVER: array
+          CACHE_STORE: array
+          QUEUE_CONNECTION: sync
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      - name: Build complete InfinityFree ZIP parts with production libraries
+        run: |
+          composer config optimize-autoloader false
+          composer install --no-dev --prefer-dist --no-interaction --no-progress
+          composer dump-autoload --no-dev
+          python3 scripts/build_hosting_archives.py
+          git restore composer.json
+          echo 'dist-hosting/' >> .git/info/exclude
+
+      - name: Save integrated hosting upload ZIP files
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenShop-Full-Integrated-InfinityFree
+          path: dist-hosting/*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Commit validated full project to personal main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Team code already synchronized.'
+          else
+            git commit -m 'merge(team): full OpenShop business modules with production-ready chatbot'
+            git push origin HEAD:main
+          fi
