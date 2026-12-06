@@ -41,20 +41,32 @@ function Assert-Stopped {
 }
 
 function Test-Database {
-    # A listening TCP port alone is not a successful MariaDB handshake.
-    # Bound the entire client process, including an unresponsive handshake.
-    $p = Start-Process -FilePath $client -ArgumentList @(
-        '--no-defaults','--protocol=TCP','--host=127.0.0.1','--port=3306',
-        '--user=root','--skip-password','--connect-timeout=5',
-        '--database=openshop_db','--batch','--execute="SELECT 1; SHOW TABLES;"'
-    ) -NoNewWindow -PassThru
+    # Keep the native process handle and read the actual SQL result.
+    # Start-Process -PassThru can lose the exit code of a fast Windows process.
+    $p = New-Object System.Diagnostics.Process
+    $p.StartInfo.FileName = $client
+    $p.StartInfo.Arguments = '--no-defaults --protocol=TCP --host=127.0.0.1 --port=3306 --user=root --skip-password --connect-timeout=5 --database=openshop_db --batch --skip-column-names --execute="SELECT 1;"'
+    $p.StartInfo.UseShellExecute = $false
+    $p.StartInfo.CreateNoWindow = $true
+    $p.StartInfo.RedirectStandardOutput = $true
+    $p.StartInfo.RedirectStandardError = $true
     try {
+        if (-not $p.Start()) { return $false }
+        $outTask = $p.StandardOutput.ReadToEndAsync()
+        $errTask = $p.StandardError.ReadToEndAsync()
         if (-not $p.WaitForExit(10000)) {
             $p.Kill()
             $p.WaitForExit()
+            Write-Host 'MariaDB SQL probe timed out.'
             return $false
         }
-        return ($p.ExitCode -eq 0)
+        $code = $p.ExitCode
+        $output = $outTask.GetAwaiter().GetResult().Trim()
+        $errors = $errTask.GetAwaiter().GetResult().Trim()
+        if ($code -eq 0 -and $output -eq '1') { return $true }
+        if ($errors) { Write-Host $errors }
+        Write-Host "MariaDB SQL probe exit code: $code"
+        return $false
     } finally {
         $p.Dispose()
     }
