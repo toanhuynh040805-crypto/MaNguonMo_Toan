@@ -4,6 +4,8 @@ From repository root:
   powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
   powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1 -Diagnose
   powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1 -RestoreRolesMapping
+  powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1 -RepairSystemTable db
+Repair mode: use the exact table named by a fresh console error; repairs existing Aria files offline.
 Restore mode: use ONLY if a fresh console reports Incorrect file format 'roles_mapping'.
 Exit XAMPP first. Restoring the stock system table can remove custom MariaDB role
 assignments. A full offline backup is made before any replacement.
@@ -16,6 +18,7 @@ param(
     [ValidateRange(1,65535)][int]$WebPort = 8000,
     [switch]$Diagnose,
     [switch]$RestoreRolesMapping,
+    [ValidateSet('db','roles_mapping')][string]$RepairSystemTable,
     [switch]$Migrate
 )
 $ErrorActionPreference = 'Stop'
@@ -64,14 +67,51 @@ foreach ($file in @($server,$client,$ini)) {
 }
 $serverArgs = @("--defaults-file=""$ini""",'--bind-address=127.0.0.1','--port=3306','--console')
 
-if ($Diagnose -and $RestoreRolesMapping) {
-    throw 'Choose only one mode: -Diagnose or -RestoreRolesMapping.'
+if (([int][bool]$Diagnose + [int][bool]$RestoreRolesMapping + [int][bool]$RepairSystemTable) -gt 1) {
+    throw 'Choose only one diagnostic or repair mode.'
 }
 if ($Diagnose) {
     Assert-Stopped
     Write-Host 'MariaDB console: look for ready for connections or the exact fatal error.'
     & $server "--defaults-file=$ini" --bind-address=127.0.0.1 --port=3306 --console
     exit $LASTEXITCODE
+}
+
+if ($RepairSystemTable) {
+    Assert-Stopped
+    $table = Join-Path $data "mysql\$RepairSystemTable.MAI"
+    foreach ($ext in @('frm','MAI','MAD')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $data "mysql\$RepairSystemTable.$ext") -PathType Leaf)) {
+            throw "Missing system table file: $RepairSystemTable.$ext. No repair attempted."
+        }
+    }
+    if (-not (Test-Path -LiteralPath $aria -PathType Leaf)) { throw 'Missing aria_chk.exe.' }
+    Write-Warning "Offline repair of mysql.$RepairSystemTable only. Unrecoverable privilege rows may be lost. No application tables will be repaired or replaced."
+    $answer = Read-Host 'Type REPAIR to back up the full data directory and repair this table'
+    if ($answer -cne 'REPAIR') { throw 'Cancelled.' }
+    Assert-Stopped
+    $backup = Join-Path $mysqlRoot ("data_backup_" + (Get-Date -Format 'yyyyMMdd_HHmmss_fff'))
+    Copy-Item -LiteralPath $data -Destination $backup -Recurse -ErrorAction Stop
+    foreach ($ext in @('frm','MAI','MAD')) {
+        $original = Join-Path $data "mysql\$RepairSystemTable.$ext"
+        $copy = Join-Path $backup "mysql\$RepairSystemTable.$ext"
+        if ((Get-FileHash -LiteralPath $original).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {
+            throw "Backup verification failed: $copy"
+        }
+    }
+    Write-Host "Full offline backup: $backup"
+    Assert-Stopped
+    & $aria --no-defaults "--datadir=$data" --recover --backup $table
+    if ($LASTEXITCODE -ne 0) {
+        throw "Repair failed. Backup: $backup. Do not overwrite the system tables; inspect the output."
+    }
+    & $aria --no-defaults "--datadir=$data" --check --read-only $table
+    if ($LASTEXITCODE -ne 0) {
+        throw "Post-repair verification failed. Backup: $backup. Do not launch the server yet."
+    }
+    Write-Host "Offline repair and check succeeded for mysql.$RepairSystemTable."
+    Write-Host 'Run start-local.ps1 normally to verify a real SQL query and launch Laravel.'
+    exit 0
 }
 
 if ($RestoreRolesMapping) {
